@@ -27,3 +27,6 @@ docker compose exec -T app python -c "import os; os.environ['CLASSIFICATION_MODE
 | Trocar modelo requer reconstrução | Mesmo com a variável alterada, o processo imprime gpt-fake-large, modelo das chamadas classify observadas. | config.py fixa CLASSIFICATION_MODEL e o Dockerfile copia o pacote para a imagem. A variável não é lida. |
 
 A extração retornou 200 em 1,082 s. O relatório de um dia retornou 200 em 9,858 s. Os tempos representam uma execução local e variam com a máquina.
+
+## Marco v2
+Use `cp .env.example .env`, `docker compose up -d --build --wait`, `python tests/characterization/run.py` e `python metrics/measure.py app/helpdesk v2-decoupled`. O cliente em app/helpdesk/gateway_client.py envia somente capacidades ao gateway com chave virtual.

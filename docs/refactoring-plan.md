@@ -13,3 +13,6 @@ Revisão da estratégia — abandonei a meta de diminuir D em toda feature. Ela 
 
 ## Escala
 O segundo pedido ao agente foi reutilizar Completion em extraction, suggestion e report, mover a seleção de modelo para o serviço gateway e substituir llm pelo adaptador gateway_client. A composição carrega a implementação concreta uma vez. As features mantêm a validação e a combinação dos lotes. A aprovação exige diferença vazia em tests/characterization entre as tags, os oito casos verdes e nova medição antes de mudar os fluxos.
+
+## Aceite da v2
+O novo adaptador gateway_client tem Ca 1, Ce 1, A 0, I 0,50 e D 0,50. As quatro features importam o contrato, com Ca 4 e A 1 em ports. Os oito testes passaram contra o gateway com a suíte inalterada. A comparação de árvores em Git permite auditar o marco.

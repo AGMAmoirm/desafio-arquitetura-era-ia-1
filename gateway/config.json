@@ -1,0 +1,32 @@
+{
+  "routes": {
+    "classify": [
+      "gpt-fake-large",
+      "claude-fake-large",
+      "gpt-fake-mini"
+    ],
+    "suggest": [
+      "claude-fake-large",
+      "gpt-fake-large",
+      "claude-fake-mini"
+    ],
+    "topics": [
+      "claude-fake-large",
+      "gpt-fake-large",
+      "claude-fake-mini"
+    ],
+    "extract": [
+      "gpt-fake-large",
+      "claude-fake-large"
+    ]
+  },
+  "keys": {
+    "desk-local": {},
+    "demo-budget": {
+      "budget": 1000
+    },
+    "demo-rate": {
+      "rpm": 1
+    }
+  }
+}

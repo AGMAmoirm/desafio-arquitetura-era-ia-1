@@ -11,6 +11,22 @@ services:
     ports:
       - "127.0.0.1:${SIM_PORT:-8090}:8090"
 
+  gateway:
+    build: ./gateway
+    env_file: .env
+    volumes:
+      - ./gateway:/settings:ro
+    ports:
+      - "127.0.0.1:${GW_PORT:-8700}:7070"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7070/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      provider-fake:
+        condition: service_healthy
+
   edge:
     image: nginx:1.27-alpine
     ports:
@@ -23,7 +39,8 @@ services:
 
   app:
     build: ./app
-    env_file: .env
+    environment:
+      HELPDESK_KEY: desk-local
     volumes:
       - ./data:/data:ro
     healthcheck:
@@ -32,5 +49,5 @@ services:
       timeout: 3s
       retries: 20
     depends_on:
-      provider-fake:
+      gateway:
         condition: service_healthy
