@@ -1,8 +1,8 @@
-from .gateway_client import complete
+from .gateway_client import complete, stream, batch
 from fastapi import FastAPI
 
-from . import classification, extraction, report, suggestion
-from .schemas import (Classification, OrderData, PeriodInput, ReplySuggestion, TicketInput,
+from . import classification, extraction, report, suggestion, jobs
+from .schemas import (Classification, OrderData, PeriodInput, TicketInput,
                       TopicsReport)
 
 app = FastAPI(title="Helpdesk")
@@ -19,8 +19,8 @@ def classify_ticket(ticket: TicketInput) -> Classification:
 
 
 @app.post("/tickets/reply-suggestion")
-def suggest_reply(ticket: TicketInput) -> ReplySuggestion:
-    return suggestion.suggest(ticket, complete)
+async def suggest_reply(ticket: TicketInput):
+    return suggestion.suggest(ticket, stream)
 
 
 @app.post("/tickets/extraction")
@@ -29,5 +29,16 @@ def extract_order_data(ticket: TicketInput) -> OrderData:
 
 
 @app.post("/reports/topics")
-def topics_report(period: PeriodInput) -> TopicsReport:
-    return report.topics(period, complete)
+async def topics_report(period: PeriodInput):
+    report.validate(period)
+    return jobs.submit(period, batch)
+
+
+@app.get("/reports/topics/status/{job_id}")
+async def status(job_id: str):
+    return jobs.status(job_id)
+
+
+@app.get("/reports/topics/{job_id}")
+async def result(job_id: str) -> TopicsReport:
+    return jobs.result(job_id)

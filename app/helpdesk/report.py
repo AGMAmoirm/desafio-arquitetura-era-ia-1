@@ -1,23 +1,31 @@
 import json
+import asyncio
 from fastapi import HTTPException
 
 from . import config, tickets
-from .ports import Completion
+from .ports import Batch
 from .schemas import PeriodInput, Topic, TopicsReport
 
 
-def topics(period: PeriodInput, complete: Completion) -> TopicsReport:
+def validate(period: PeriodInput):
     if period.start > period.end:
         raise HTTPException(status_code=422, detail="A data inicial é posterior à data final")
 
-    selected = tickets.in_period(period.start, period.end)
 
-    # O mês inteiro não cabe numa chamada: processa em lotes, um depois do outro.
+async def topics(period: PeriodInput, complete: Batch) -> TopicsReport:
+    selected = await asyncio.to_thread(tickets.in_period, period.start, period.end)
+
+    # A lista de tarefas preserva a ordem de entrada para manter os exemplos determinísticos.
+    calls = []
     totals: dict[str, dict] = {}
     for first in range(0, len(selected), config.TICKETS_PER_CALL):
         batch = selected[first:first + config.TICKETS_PER_CALL]
         content = "\n".join(f"[{t['id']}] {t['text']}" for t in batch)
-        answer = json.loads(complete("topics", content))
+        calls.append(complete(content))
+    async with asyncio.TaskGroup() as group:
+        batches = [group.create_task(c) for c in calls]
+    for task in batches:
+        answer = json.loads(task.result())
         for item in answer["topics"]:
             current = totals.setdefault(item["topic"], {"count": 0, "examples": []})
             current["count"] += item["count"]

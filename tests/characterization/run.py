@@ -35,7 +35,18 @@ def cases():
 if __name__ == '__main__':
     expected = json.loads(fixture.read_text(encoding='utf8'))
     for name,route,body in cases():
-        actual = call(route,body)
+        from flows import stream, report
+        t = time.monotonic()
+        if name=='F2':
+            actual = stream(EDGE,route,body)
+        elif name=='F3':
+            actual = report(EDGE,route,body)
+        else:
+            actual = call(route,body)
+        if name in ('F1','F4'):
+            elapsed = time.monotonic()-t
+            print(name, round(elapsed,3))
+            assert elapsed < (3 if name=='F1' else 15)
         if actual != expected[name]:
             raise AssertionError((name,actual))
         print(name,actual[0],'OK')
