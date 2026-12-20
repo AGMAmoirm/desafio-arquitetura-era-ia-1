@@ -1,3 +1,5 @@
+from functools import partial
+from . import llm, config
 from fastapi import FastAPI
 
 from . import classification, extraction, report, suggestion
@@ -14,7 +16,7 @@ def health():
 
 @app.post("/tickets/classification")
 def classify_ticket(ticket: TicketInput) -> Classification:
-    return classification.classify(ticket)
+    return classification.classify(ticket, partial(llm.call_openai, config.CLASSIFICATION_MODEL))
 
 
 @app.post("/tickets/reply-suggestion")
