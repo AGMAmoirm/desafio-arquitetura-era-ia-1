@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="570" font-family="sans-serif" fill="#173453">
+<rect width="100%" height="100%" fill="#fafbfd"/>
+<text x="40" y="38" font-size="21">Main Sequence · v1-coupled</text>
+<path d="M80 80V480H480" fill="none" stroke="#789"/>
+<path d="M80 80L480 480" stroke="#078279" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="180" y="550">Instabilidade (I)</text><text transform="translate(25 330) rotate(-90)">Abstração (A)</text>
+<text x="70" y="518">0</text><text x="42" y="485">0</text>
+<text x="170" y="518">0.25</text><text x="42" y="385">0.25</text>
+<text x="270" y="518">0.5</text><text x="42" y="285">0.5</text>
+<text x="370" y="518">0.75</text><text x="42" y="185">0.75</text>
+<text x="470" y="518">1</text><text x="42" y="85">1</text>
+<circle cx="80.0" cy="480.0" r="11" fill="#1d4398"/><text x="80.0" y="484.0" text-anchor="middle" fill="white" font-size="12">1</text>
+<text x="535" y="75" font-weight="bold">1 · I 0.00 / A 0.00</text>
+<text x="555" y="94" font-size="14">config</text>
+<text x="555" y="113" font-size="14">schemas</text>
+<circle cx="160.0" cy="480.0" r="11" fill="#1d4398"/><text x="160.0" y="484.0" text-anchor="middle" fill="white" font-size="12">2</text>
+<text x="535" y="143" font-weight="bold">2 · I 0.20 / A 0.00</text>
+<text x="555" y="162" font-size="14">llm</text>
+<circle cx="280.0" cy="480.0" r="11" fill="#1d4398"/><text x="280.0" y="484.0" text-anchor="middle" fill="white" font-size="12">3</text>
+<text x="535" y="192" font-weight="bold">3 · I 0.50 / A 0.00</text>
+<text x="555" y="211" font-size="14">tickets</text>
+<circle cx="380.0" cy="480.0" r="11" fill="#1d4398"/><text x="380.0" y="484.0" text-anchor="middle" fill="white" font-size="12">4</text>
+<text x="535" y="241" font-weight="bold">4 · I 0.75 / A 0.00</text>
+<text x="555" y="260" font-size="14">classification</text>
+<text x="555" y="279" font-size="14">extraction</text>
+<text x="555" y="298" font-size="14">suggestion</text>
+<circle cx="400.0" cy="480.0" r="11" fill="#1d4398"/><text x="400.0" y="484.0" text-anchor="middle" fill="white" font-size="12">5</text>
+<text x="535" y="328" font-weight="bold">5 · I 0.80 / A 0.00</text>
+<text x="555" y="347" font-size="14">report</text>
+<circle cx="480.0" cy="480.0" r="11" fill="#1d4398"/><text x="480.0" y="484.0" text-anchor="middle" fill="white" font-size="12">6</text>
+<text x="535" y="377" font-weight="bold">6 · I 1.00 / A 0.00</text>
+<text x="555" y="396" font-size="14">main</text>
+</svg>
