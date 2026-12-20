@@ -79,3 +79,11 @@ F3 falha visível {'state': 'failed', 'reason': 'Falha no processamento dos lote
 ## Troca e contraexemplo
 
 O ensaio python tests/swap.py registrou os modelos gpt-fake-large, gpt-fake-large, claude-fake-large e gpt-fake-mini, nessa ordem. O instante de início do app foi 2026-12-20T15:05:08.609678535Z antes e depois da troca. A primeira classificação e a segunda retornaram delivery e high. Na extração o resultado mudou de #481516 e smartwatch para #123456 e null. A configuração original foi restaurada.
+
+## Repetição independente dos ambientes
+
+O implementador repetiu a caracterização em duas worktrees limpas, com nomes Compose e portas separados. Tanto a tag v1-coupled quanto a v2-decoupled passaram nos oito casos. A árvore Git de tests/characterization nas duas versões é `7ac704e021d8de17e344997030c102b7791e8dd5`.
+
+Com os dois provedores em error_500, F2 entregou HTTP 200 com evento error e F4 respondeu 503. Após restaurar o simulador, executei o mesmo ticket de classificação pela documentação interativa no Edge e recebi HTTP 200.
+
+![Swagger UI com a classificação delivery e prioridade high](classificacao.png)

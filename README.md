@@ -160,3 +160,5 @@ A primeira chamada de cada chave é aceita. A segunda com demo-budget excede a r
 | [04](docs/adr/04.md) | solução | Retentativas e degradação |
 | [05](docs/adr/05.md) | corporativa | Controle de consumo |
 | [06](docs/adr/06.md) | software | Leitura da Main Sequence |
+
+[Consultar o parecer independente e os limites do ensaio](docs/avaliacao-final.md).
