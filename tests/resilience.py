@@ -31,25 +31,37 @@ def fail(provider,mode='error_500',model=None):
     assert call('/admin/failures',data,SIM)[0]==200
 
 
-def direct(key,task='classify',content='Meu pedido não chegou'):
-    req = Request(gateway+'/complete',headers={'X-Key':key,'Content-Type':'application/json'},
-                  data=json.dumps(dict(task=task,content=content)).encode())
+def direct(key,capability='classify',prompt='TASK: classify\nMeu pedido não chegou'):
+    """Chama o gateway como a aplicação chama: API OpenAI-like, chave virtual no Authorization."""
+    body = dict(model=capability,messages=[dict(role='user',content=prompt)],max_tokens=64)
+    req = Request(gateway+'/v1/chat/completions',data=json.dumps(body).encode(),
+                  headers={'Authorization':'Bearer '+key,'Content-Type':'application/json'})
     try:
         with urlopen(req,timeout=15) as res:
-            return res.status,json.load(res)
+            return res.status,json.load(res),res.headers.get('x-budget-remaining-usd')
     except HTTPError as error:
-        return error.code,json.load(error)
+        return error.code,json.load(error),None
 
 
 def governance():
+    """Orçamento: consome até a recusa; limite: a 2ª chamada no minuto. Recusas não chegam ao provider."""
     reset()
-    for key,code in [('demo-budget',402),('demo-rate',429)]:
-        assert direct(key)[0]==200,'reinicie o gateway antes do ensaio'
+    status, accepted = 200, 0
+    while status == 200 and accepted < 20:
         before = len(calls())
-        status,detail = direct(key)
+        status,body,left = direct('demo-budget')
         after = len(calls())
-        print(key,status,detail,before,after)
-        assert status==code and before==after
+        if status == 200:
+            accepted += 1
+            print('demo-budget',status,'saldo US$',left,'chamadas',before,'->',after)
+    print('demo-budget',status,body,'chamadas',before,'->',after,'aceitas antes da recusa:',accepted)
+    assert status==402 and before==after and accepted>=1, 'reinicie o gateway antes do ensaio'
+    assert direct('demo-rate')[0]==200, 'reinicie o gateway antes do ensaio'
+    before = len(calls())
+    status,body,_ = direct('demo-rate')
+    after = len(calls())
+    print('demo-rate',status,body,'chamadas',before,'->',after)
+    assert status==429 and before==after
 
 
 def exercise():

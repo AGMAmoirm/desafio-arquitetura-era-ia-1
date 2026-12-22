@@ -6,6 +6,9 @@ from . import config, tickets
 from .ports import Batch
 from .schemas import PeriodInput, Topic, TopicsReport
 
+CAPABILITY = "topics"
+MAX_TOKENS = 2000
+
 
 def validate(period: PeriodInput):
     if period.start > period.end:
@@ -21,7 +24,7 @@ async def topics(period: PeriodInput, complete: Batch) -> TopicsReport:
     for first in range(0, len(selected), config.TICKETS_PER_CALL):
         batch = selected[first:first + config.TICKETS_PER_CALL]
         content = "\n".join(f"[{t['id']}] {t['text']}" for t in batch)
-        calls.append(complete(content))
+        calls.append(complete(CAPABILITY, f"TASK: topics\n{content}", MAX_TOKENS))
     async with asyncio.TaskGroup() as group:
         batches = [group.create_task(c) for c in calls]
     for task in batches:

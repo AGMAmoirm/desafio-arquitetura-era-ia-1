@@ -20,8 +20,25 @@
       "claude-fake-large"
     ]
   },
+  "timeouts_s": {
+    "classify": 2.3,
+    "extract": 2.3,
+    "suggest": 2.3,
+    "topics": 13
+  },
+  "stream_total_s": 24,
+  "default_max_tokens": 2000,
+  "retry": {
+    "attempts": 2,
+    "weak_attempts": 1,
+    "backoff_base_s": 0.2,
+    "backoff_max_s": 1.0
+  },
   "keys": {
-    "desk-local": {},
+    "desk-local": {
+      "budget": 20000000,
+      "rpm": 600
+    },
     "demo-budget": {
       "budget": 1000
     },

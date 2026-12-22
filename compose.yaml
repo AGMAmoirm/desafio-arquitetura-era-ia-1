@@ -1,9 +1,4 @@
 name: mba-04-13-helpdesk
-networks:
-  default:
-    ipam:
-      config:
-        - subnet: ${HELPDESK_SUBNET:-10.213.43.0/24}
 services:
   provider-fake:
     build: ./provider-fake

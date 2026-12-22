@@ -1,0 +1,9 @@
+# Override opcional: fixa a sub-rede da rede default só quando o Docker da máquina não tem pools
+# livres ou a faixa automática conflita com VPN. Uso:
+#   HELPDESK_SUBNET=10.213.43.0/24 docker compose -f compose.yaml -f compose.subnet.yaml up -d --build --wait
+# ou, no .env local: COMPOSE_PATH_SEPARATOR=: / COMPOSE_FILE=compose.yaml:compose.subnet.yaml / HELPDESK_SUBNET=...
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${HELPDESK_SUBNET:?defina HELPDESK_SUBNET para usar este override}

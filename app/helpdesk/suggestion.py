@@ -5,11 +5,14 @@ from fastapi.responses import StreamingResponse
 from .ports import Stream
 from .schemas import TicketInput
 
+CAPABILITY = "suggest"
+MAX_TOKENS = 2000
+
 
 def suggest(ticket: TicketInput, stream: Stream):
     async def events():
         try:
-            async for chunk in stream(ticket.text):
+            async for chunk in stream(CAPABILITY, f"TASK: suggest\n{ticket.text}", MAX_TOKENS):
                 yield "data: " + json.dumps({"chunk": chunk}, ensure_ascii=False) + "\n\n"
         except Exception:
             payload = {"ticket_id": ticket.ticket_id, "message": "A geração foi interrompida"}

@@ -16,3 +16,9 @@ O segundo pedido ao agente foi reutilizar Completion em extraction, suggestion e
 
 ## Aceite da v2
 O novo adaptador gateway_client tem Ca 1, Ce 1, A 0, I 0,50 e D 0,50. As quatro features importam o contrato, com Ca 4 e A 1 em ports. Os oito testes passaram contra o gateway com a suíte inalterada. A comparação de árvores em Git permite auditar o marco.
+
+## Revisão pós-entrega (2026-12-21): prompt na aplicação e API OpenAI-like
+
+O que mudou e por quê: na v2 o gateway recebia `{task, content}` em `/complete` e montava a linha `TASK:`. Isso deixava conhecimento do domínio (o protocolo de tarefas do modelo) na infraestrutura e prendia a aplicação a uma API proprietária do nosso gateway. Na `main`, cada feature declara a capacidade, o `max_tokens` e monta o próprio prompt; `gateway_client` só envia `messages` em `POST /v1/chat/completions` com `Authorization: Bearer` (ADR 0001 e 0002).
+
+Critério de aceite usado, o mesmo do plano: (1) suíte de caracterização da `main` passando sem alteração de `tests/characterization/`; (2) `tests/resilience.py`, governança e `tests/swap.py` passando contra a stack reconstruída; (3) métrica refeita com `python3 metrics/measure.py app/helpdesk main`. A mudança não acrescentou nem removeu imports internos, então `metrics/results/main.csv` e `main.svg` foram regenerados e ficaram idênticos aos versionados: nenhuma feature passou a depender do adaptador, e `gateway_client` continua com Ca 1, Ce 1, I 0,50, D 0,50.
